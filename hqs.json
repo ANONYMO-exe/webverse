@@ -1,6 +1,6 @@
 {
   "personagens": [
-        { "id": "homem-aranha", "nome": "Homem-Aranha", "foto": "capas/homem-aranha.jpg", "descricao": "Descrição do personagem." }
+        { "id": "homem-aranha", "nome": "Homem-Aranha", "foto": "capas/homem-aranha.jpeg", "descricao": "Descrição do personagem." }
   ],
   "hqs": [
     { "id": "hq-1", "titulo": "HQ de Exemplo 1", "personagem": "heroi-exemplo", "descricao": "Descrição curta da HQ.", "capa": "", "pdf": "hqs/exemplo-1.pdf", "cbr": "hqs/exemplo-1.cbr", "destaque": true },
