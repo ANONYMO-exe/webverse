@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Painel – Web-Verse</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>label{display:block;margin:12px 16px 4px;font-weight:600}.busca{margin:0 16px}textarea.busca{height:150px;font-family:monospace;font-size:.85rem}select.busca{width:calc(100% - 32px)}</style></head>
+<body><header class="topo"><img src="icon-192.png" alt=""><h1>Painel do autor</h1></header>
+<p class="texto">Preencha e copie o bloco gerado para dentro do <b>hqs.json</b> (na lista "hqs" ou "personagens"). Depois suba os arquivos na pasta <b>hqs</b>.</p>
+<h2>Nova HQ</h2>
+<label>Título</label><input class="busca" id="t">
+<label>ID do personagem (igual ao do hqs.json)</label><input class="busca" id="p" placeholder="ex: heroi-exemplo">
+<label>Descrição</label><input class="busca" id="d">
+<label>Nome do arquivo PDF (sem pasta)</label><input class="busca" id="pdf" placeholder="minha-hq.pdf">
+<label>Nome do arquivo CBR (opcional)</label><input class="busca" id="cbr" placeholder="minha-hq.cbr">
+<label>Nome da capa (opcional, ex: capa1.jpg)</label><input class="busca" id="c">
+<label><input type="checkbox" id="dest"> Mostrar em Recomendadas</label>
+<div class="botoes"><button class="btn" id="g">Gerar bloco</button></div>
+<textarea class="busca" id="out" readonly></textarea>
+<div class="botoes"><button class="btn escuro" id="cp">Copiar</button></div>
+<h2>Novo personagem</h2>
+<label>Nome</label><input class="busca" id="pn"><label>Descrição</label><input class="busca" id="pd"><label>Foto (opcional, ex: foto.jpg)</label><input class="busca" id="pf">
+<div class="botoes"><button class="btn" id="gp">Gerar bloco</button></div>
+<textarea class="busca" id="out2" readonly></textarea>
+<script>
+const v=i=>document.getElementById(i).value.trim(),slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+g.onclick=()=>out.value=JSON.stringify({id:slug(v('t')),titulo:v('t'),personagem:v('p'),descricao:v('d'),capa:v('c')?'capas/'+v('c'):'',pdf:v('pdf')?'hqs/'+v('pdf'):'',cbr:v('cbr')?'hqs/'+v('cbr'):'',destaque:dest.checked},null,2)+',';
+gp.onclick=()=>out2.value=JSON.stringify({id:slug(v('pn')),nome:v('pn'),foto:v('pf')?'capas/'+v('pf'):'',descricao:v('pd')},null,2)+',';
+cp.onclick=()=>{out.select();navigator.clipboard&&navigator.clipboard.writeText(out.value)};
+</script></body></html>

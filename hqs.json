@@ -1,0 +1,10 @@
+{
+  "personagens": [
+    { "id": "heroi-exemplo", "nome": "Herói de Exemplo", "foto": "", "descricao": "Troque este texto pela descrição do seu personagem." },
+    { "id": "vilao-exemplo", "nome": "Vilão de Exemplo", "foto": "", "descricao": "Outro personagem de teste. Apague ou edite." }
+  ],
+  "hqs": [
+    { "id": "hq-1", "titulo": "HQ de Exemplo 1", "personagem": "heroi-exemplo", "descricao": "Descrição curta da HQ.", "capa": "", "pdf": "hqs/exemplo-1.pdf", "cbr": "hqs/exemplo-1.cbr", "destaque": true },
+    { "id": "hq-2", "titulo": "HQ de Exemplo 2", "personagem": "vilao-exemplo", "descricao": "Outra HQ de teste.", "capa": "", "pdf": "hqs/exemplo-2.pdf", "cbr": "", "destaque": true }
+  ]
+}
